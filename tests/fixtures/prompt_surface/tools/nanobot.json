@@ -1,0 +1,37 @@
+{
+  "description": "Run one small self-contained job and get a short plain-text answer back. The helper runs in place and disappears: it remembers nothing, keeps no record, and cannot be resumed or retried. It can only read files and the web; it cannot write, run commands, send messages, or call other agents. Use it for a lookup, a short summary, or a small rewrite that stands alone. Do not use it for work that needs the full conversation, for multi-step jobs, or for anything that changes state. It stops after 10 steps, 100,000 tokens, or 120 seconds, and at most 5 times per turn. You may set its time, token and step budget per call (0 means no limit for that call), add rules that apply to it for this call only, and turn its web access off for the call.",
+  "name": "nanobot",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {
+      "allow_web": {
+        "description": "Set false to take web access away from the helper for this call. The helper then cannot reach the web even if the task asks it to.",
+        "type": "boolean"
+      },
+      "instructions": {
+        "description": "Extra rules for this call, applied to the helper for this query only. Use it to forbid things the task must not use, such as web access or contact with other helpers.",
+        "type": "string"
+      },
+      "max_iterations": {
+        "description": "Step cap for this call. 0 means no step cap: it keeps going until it finishes or the parent stops it. Leave out to use the configured default.",
+        "type": "integer"
+      },
+      "max_tokens": {
+        "description": "Token budget for this call. 0 means no token cap. Leave out to use the configured default.",
+        "type": "integer"
+      },
+      "task": {
+        "description": "The one small job, in plain words. Keep it short: a lookup, a short summary, or a small rewrite that stands alone.",
+        "type": "string"
+      },
+      "timeout_seconds": {
+        "description": "Wall-clock limit in seconds for this call. 0 means no time limit: it runs until it finishes or the parent stops it. Leave out to use the configured default.",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "task"
+    ],
+    "type": "object"
+  }
+}
