@@ -1,0 +1,17 @@
+{
+  "description": "Invite a user into this voice chat. Acts on this chat's active Telegram voice chat (VC) through the live voice session; if you are not in the call yet, join first with live_voice action=join.",
+  "name": "vc_invite",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {
+      "user": {
+        "description": "Participant name, @username, or numeric user id.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "user"
+    ],
+    "type": "object"
+  }
+}

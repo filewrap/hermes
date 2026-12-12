@@ -1,0 +1,46 @@
+{
+  "description": "Join, leave, or check this chat's Telegram voice chat (VC). You CAN join the VC: whenever the user asks you to come to the voice chat and talk — in any language, e.g. 'join the VC', 'VC pe aake baat kar', 'voice chat mein aao' — call action=join immediately; never reply that you have no VC access or can only text. Joining starts the live voice pipeline: you hear and speak in the call. If asked to leave and come back / rejoin ('leave karke dubara aa'), use action=rejoin ONCE — never sequence leave, status, join yourself. Use action=leave to stop and leave the call. Use action=status to check whether live voice is active or what blocks it. Use action=call only in a private DM with the owner, to call them directly for a live voice conversation. Use action=schedule with operation=add and when (for example 'in 30m', 'tomorrow 18:30', or an ISO datetime) to plan a join, operation=list to list plans, or operation=cancel with schedule_id to remove one. Once in the call, the vc_* tools control it (participants, mute, invite, title, end, ...).",
+  "name": "live_voice",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "description": "join the VC, leave it, leave+rejoin in one call, report status, call the owner in DM, or schedule a join.",
+        "enum": [
+          "join",
+          "leave",
+          "rejoin",
+          "status",
+          "call",
+          "schedule"
+        ],
+        "type": "string"
+      },
+      "chat_id": {
+        "description": "For schedule add: target chat id; defaults to this chat.",
+        "type": "string"
+      },
+      "operation": {
+        "description": "For action=schedule: add, list, or cancel a scheduled join.",
+        "enum": [
+          "add",
+          "list",
+          "cancel"
+        ],
+        "type": "string"
+      },
+      "schedule_id": {
+        "description": "For schedule cancel: the id from operation=list.",
+        "type": "string"
+      },
+      "when": {
+        "description": "For schedule add: 'in 30m', 'in 2h', 'tomorrow 18:30', '18:30', or ISO datetime; append daily/weekly to repeat.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  }
+}
