@@ -1,0 +1,45 @@
+name: uv-lock
+
+# Keeps uv.lock in step with pyproject.toml. The sandbox that runs the daily
+# sync has no PyPI access, so it cannot re-resolve the lock; a version-only
+# bump hand-edits the lock's root entry, and this workflow re-resolves it
+# properly on a runner with network access and commits the result back.
+# It touches nothing but uv.lock and never changes a dependency version —
+# a version-only change stays version-only. The auto-commit cannot loop:
+# it only touches uv.lock, while this workflow triggers only on
+# pyproject.toml, and the commit message carries [skip ci].
+on:
+  push:
+    branches: [main]
+    paths: [pyproject.toml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uv-lock-main
+  cancel-in-progress: false
+
+jobs:
+  relock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # 10.3.3
+      - name: Regenerate lock
+        run: uv lock
+      - name: Commit lock if it changed
+        run: |
+          if git diff --quiet -- uv.lock; then
+            echo "uv.lock already in step."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add uv.lock
+          git commit -m "chore: regenerate uv.lock [skip ci]"
+          git push origin main

@@ -1,0 +1,34 @@
+.hv2-live .hv2-reference {
+  width: min(100%, 58rem); min-width: 0; margin-inline: auto; padding-block: clamp(12px, 3vw, 40px);
+  display: flex; flex-direction: column; align-items: stretch; gap: 18px; color: var(--v2-text);
+}
+.hv2-reference h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 38px); line-height: 1.15; letter-spacing: -.035em; }
+.hv2-reference header p { margin: 0; max-width: 62ch; color: var(--v2-muted); }
+.hv2-reference-links, .hv2-reference-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hv2-reference-links { margin-top: 14px; }
+.hv2-reference-links a, .hv2-reference-pager button {
+  color: var(--v2-text); background: transparent; border: 1px solid var(--v2-line); border-radius: var(--v2-pill);
+  min-height: 44px; padding: 8px 15px; display: inline-flex; align-items: center; gap: 7px; font: inherit; text-decoration: none;
+}
+.hv2-reference :is(button:not(:disabled),a):hover { background: var(--v2-raised); }
+.hv2-reference-pager button:disabled { color: var(--v2-subtle); opacity: .6; }
+.hv2-reference-search { display: flex; align-items: center; gap: 10px; border: 1px solid var(--v2-line); border-radius: var(--v2-control-radius); padding: 0 14px; color: var(--v2-muted); }
+.hv2-reference-search input { width: 100%; min-width: 0; min-height: 46px; background: none; border: 0; color: var(--v2-text); font: inherit; }
+.hv2-reference-index { min-width: 0; }
+.hv2-reference-count { color: var(--v2-muted); font-size: .86rem; margin: 0 0 6px; }
+.hv2-reference-op { border-bottom: 1px solid var(--v2-line); }
+.hv2-reference-op summary { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr) 1rem; align-items: start; gap: 12px; padding: 14px 2px; list-style: none; cursor: pointer; line-height: 1.4; }
+.hv2-reference-op summary::-webkit-details-marker { display: none; }
+.hv2-reference-method { font: 600 .73rem/1.5 var(--v2-mono); color: var(--v2-text); border-radius: var(--v2-pill); background: var(--v2-raised); padding: 2px 7px; text-align: center; }
+.hv2-reference-op summary span span { display: block; color: var(--v2-muted); font-size: .86rem; }
+.hv2-reference :is(code,p,summary) { overflow-wrap: anywhere; }
+.hv2-reference-op summary > svg { margin-top: 3px; }
+.hv2-reference-op[open] summary > svg { transform: rotate(90deg); }
+.hv2-reference-detail { color: var(--v2-muted); padding: 0 5px 12px; white-space: pre-line; }
+.hv2-reference-detail p { margin: 0 0 6px; }
+@media (max-width: 600px) {
+ .hv2-reference-op summary { grid-template-columns: 3.9rem minmax(0, 1fr) 1rem; gap: 7px; }
+ .hv2-reference-search input { font-size: 1rem; }
+}
+/* Endpoint identifiers are text, not selected-code chips from the native theme. */
+.hv2-live .hv2-reference-op summary code { background: transparent; color: var(--v2-text); }

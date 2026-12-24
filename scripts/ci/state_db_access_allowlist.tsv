@@ -1,0 +1,68 @@
+# Files outside persistence/ allowed to keep raw state.db access: path<TAB>reason.
+# A new line needs a persistence-owner review (see Making storage changes in the session storage guide).
+# Fork: hermes_state*.py is the fork's SessionDB storage layer itself, beside persistence/;
+# the other entries are fork ledgers/workers/recovery tools with no persistence verb yet.
+agent/local_tenants.py	fork tenant store: connection targets tenant-state.db, table names overlap state.db
+agent/mongo_accounting.py	read-only cross-home inventory scan of state.db files by path; no persistence verb covers it
+agent/mongo_migration.py	read-only migration scan of state.db files by path; no persistence verb covers it
+agent/subagents/background.py	fork async-delegation ledger writer in state.db; no persistence verb for its table
+deploy/huggingface/persistence.py	HF snapshot persistence copies sqlite state files by path
+gateway/delivery_ledger.py	fork delivery-ledger table in state.db; no persistence verb for it
+gateway/lifecycle_ledger.py	gateway lifecycle/integrity diagnostics inspect the state.db file directly
+gateway/session_bot.py	fork session-bot reads sessions via the SessionDB connection
+gateway/session_results.py	fork stored-result redaction reads/updates messages via the SessionDB connection
+gateway/session_worker.py	fork session-worker execution rows via the SessionDB connection
+gateway/session_worker_child.py	fork session-worker child execution rows via the SessionDB connection
+hermes_cli/backup_sqlite.py	integrity check of the emergency snapshot copy; stdlib-only so Desktop runs it without app imports
+hermes_cli/export_agent_archive.py	read-only archive export opens a home's state.db by path
+hermes_cli/sessions_cmd.py	sessions CLI recovery/epoch commands operate on state.db by path
+hermes_cli/web_server_profiles.py	profile usage query runs on the store's own connection
+hermes_state.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_compression.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_coverage.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_dbfile.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_detached_results.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_fts.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_gateway.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_legacy_refusal.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_local.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_local_lineage.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_local_migration.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_maintenance.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_media.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_messages.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutation_binding.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutation_branch.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutation_chat_pick.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutation_compress.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutation_guards.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutation_prepared.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutation_reset.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutation_retirement.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutation_transcript.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_mutations.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_portability.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_profile_repair.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_prompt_refresh.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_prune_rewrite.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_reconcile.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_repair.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_rewind.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_runtime.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_runtime_workers.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_schema.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_search.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_session_groups.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_sessions.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_sessions_model_config.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_stored_reads.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_telegram.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_terminal.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_timeline.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_titles.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_todo.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_usage.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_worker_compression.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_worker_context.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+hermes_state_worker_lifecycle.py	fork SessionDB storage layer itself (legacy state implementation beside persistence/)
+plugins/platforms/telegram/hf_diagnostics.py	HF diagnostics read-only probe of state.db/tenant-state.db files by path

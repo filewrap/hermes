@@ -1,0 +1,10 @@
+name: billion-context
+version: 1.0.0
+description: "Incremental reversible fold compression (billion-context design): automatic folds on a flat growth cadence, hierarchical tiers, originals kept and searchable. Select with context.engine: billion-context; native compressor stays the default."
+author: "Hermes fork (design: ranxianglei billion-context / acp-kernel)"
+kind: context_engine
+provides_tools:
+  - compress
+  - decompress
+  - search_context
+  - acp_status

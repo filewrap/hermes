@@ -1,0 +1,10 @@
+{
+  "description": "List who is in this voice chat right now, and who is muted. Acts on this chat's active Telegram voice chat (VC) through the live voice session; if you are not in the call yet, join first with live_voice action=join.",
+  "name": "vc_participants",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  }
+}

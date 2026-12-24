@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Hermes Agent - Dashboard</title>
+    <link rel="stylesheet" href="/src/v2/launchAppearance.css" />
+    <!-- Oswald (headings) and Mona Sans (body). Unreachable, the system sans shows. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@200..900&amp;family=Oswald:wght@200..700&amp;display=swap"
+    />
+  </head>
+  <body>
+    <div id="root">
+      <div class="hv2-boot hv2-launch-status" role="status">
+        <span class="hv2-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Opening Hermes…</span>
+      </div>
+    </div>
+    <noscript><p class="hv2-boot-unavailable">Hermes Dashboard requires JavaScript.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
