@@ -1,0 +1,144 @@
+/* Only the V2 frame owns this chrome. The xterm surface, ANSI palette and
+   intentionally caret-sized IME textarea remain entirely native. */
+.hv2-live .hv2-live-workspace:has(.hv2-native-chat[data-chat-active="true"]) {
+  inline-size: 100%;
+  max-inline-size: none;
+  padding: clamp(4px, 1vw, 14px) clamp(6px, 1.6vw, 22px);
+}
+.hv2-native-chat[data-chat-active="true"] { gap: 6px; }
+.hv2-native-chat-header,
+.hv2-native-chat-intro,
+.hv2-native-chat-history,
+.hv2-chat-input-dock,
+.hv2-chat-focus-input {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+.hv2-native-chat-header {
+  flex: none;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  color: var(--v2-muted);
+  font: 600 .8rem/1.3 var(--v2-font, system-ui);
+}
+.hv2-native-chat-intro, .hv2-native-chat-history { gap: 7px; }
+.hv2-native-chat-history {
+  min-block-size: 44px;
+  padding-inline: 8px;
+  border-radius: var(--v2-pill);
+  color: var(--v2-text);
+}
+.hv2-native-chat-history:hover { background: var(--v2-raised); }
+.hv2-native-chat-history:focus-visible,
+.hv2-chat-focus-input:focus-visible {
+  outline: 2px solid var(--v2-focus);
+  outline-offset: -3px;
+}
+.hv2-native-chat :has(> .hermes-chat-xterm-host) {
+  border-radius: var(--v2-radius);
+  box-shadow: none !important;
+  outline: 1px solid var(--v2-line-strong, var(--v2-line));
+  outline-offset: -1px;
+}
+.hv2-native-chat .hermes-chat-xterm-host { min-inline-size: 0; }
+.hv2-chat-input-dock {
+  flex: none;
+  gap: 8px;
+  margin-block-start: 8px;
+  border-top: 1px solid #ffffff24;
+  padding-block-start: 8px;
+}
+.hv2-chat-focus-input {
+  flex: 1;
+  gap: 10px;
+  min-block-size: 48px;
+  padding: 8px 14px;
+  border-radius: var(--v2-pill);
+  border: 1px solid var(--v2-line-strong, var(--v2-line));
+  color: var(--v2-text);
+  background: var(--v2-raised);
+  text-align: start;
+  cursor: text;
+  font: 550 .88rem/1.35 var(--v2-font, system-ui);
+}
+.hv2-chat-focus-input:disabled { color: var(--v2-muted); cursor: default; }
+.hv2-chat-focus-input:not(:disabled):hover { background: var(--v2-interactive); }
+.hv2-chat-input-dock > button:not(.hv2-chat-focus-input) {
+  position: static;
+  flex: none;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border-radius: var(--v2-pill);
+}
+.hv2-chat-awaiting {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 64px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: #e4e4e4;
+  font: 550 .85rem/1.4 var(--v2-font, system-ui);
+}
+.hv2-native-chat #chat-side-panel {
+  inline-size: clamp(17rem, 22vw, 22rem);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  background: var(--v2-surface);
+  padding: 6px;
+}
+/* The mobile tools sheet is a React portal, outside the versioned shell. */
+body:has(.hv2-native-chat[data-chat-active="true"]) #chat-side-panel .truncate {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  text-align: start;
+}
+body:has(.hv2-native-chat[data-chat-active="true"]) #chat-side-panel :is(button,[role="option"]):has(.truncate) {
+  block-size: auto;
+  min-block-size: 36px;
+  white-space: normal;
+  line-height: 1.4;
+}
+body:has(.hv2-native-chat[data-chat-active="true"]) #chat-side-panel aside > :first-child:has(button[title]) {
+  flex-wrap: wrap;
+}
+@media (max-width: 1023px) {
+  body:has(.hv2-native-chat[data-chat-active="true"]) #chat-side-panel {
+    inline-size: min(23rem, calc(100vw - 24px));
+  }
+  body:has(.hv2-native-chat[data-chat-active="true"]) #chat-side-panel :is(button,[role="option"]):has(.truncate) {
+    min-block-size: 44px;
+  }
+}
+
+/* Keep operational notices actionable without putting the live terminal
+   below a tall banner stack. Plugin banners and the native terminal's own
+   connection/approval messages are intentionally outside this disclosure. */
+.hv2-live .hv2-native-notice-disclosure:has(> .hv2-native-notice-content:empty) {
+  display: none;
+}
+
+.hv2-live .hv2-native-notice-disclosure > summary {
+  inline-size: fit-content;
+  padding: .35rem .75rem;
+  color: var(--v2-muted);
+  font: 600 .78rem/1.3 var(--v2-font);
+  border-radius: var(--v2-pill);
+  cursor: pointer;
+}
+
+.hv2-live .hv2-native-notice-disclosure > summary:focus-visible {
+  outline: 2px solid var(--v2-focus);
+  outline-offset: -2px;
+}
+
+.hv2-live .hv2-native-notice-content {
+  max-block-size: min(36dvh, 14rem);
+  overflow: auto;
+}

@@ -1,0 +1,66 @@
+{
+  "description": "The Updates inbox for external events, shown as pointer lines. External events (email, relay, other agents) land here instead of interrupting you; you only ever see a pointer line with counts. action='list' shows pending/draft updates as pointers (source, sender, summary — bodies are never bulk-fed). action='open' with update_id reads one update and moves it to Done automatically. Judge spam on sight from the list and action='reject' it without opening. action='complete' clears one you handled. action='defer' with delay (2h) or when (ISO time) puts a small task back to pending with a scheduled reminder. action='claim' is for acting on your own while the user is away: it delivers the oldest due update as the one current item — until you complete/reject/defer it, no next update is delivered (backpressure), and claims are capped per day. Unopened pending updates move to draft after 3 days, never to Done. action='add' records an external event you learned about elsewhere; action='status' shows counts, current item and today's cap usage.",
+  "name": "updates",
+  "parameters": {
+    "properties": {
+      "action": {
+        "default": "list",
+        "enum": [
+          "list",
+          "status",
+          "open",
+          "claim",
+          "complete",
+          "reject",
+          "defer",
+          "add"
+        ],
+        "type": "string"
+      },
+      "body": {
+        "description": "add: full content, stored not fed.",
+        "type": "string"
+      },
+      "delay": {
+        "description": "defer: relative span, e.g. 30m, 2h, 1d.",
+        "type": "string"
+      },
+      "sender": {
+        "description": "add: who sent it.",
+        "type": "string"
+      },
+      "source": {
+        "description": "add: where it came from.",
+        "type": "string"
+      },
+      "state": {
+        "description": "list filter; default pending+draft.",
+        "enum": [
+          "pending",
+          "draft",
+          "done",
+          "rejected"
+        ],
+        "type": "string"
+      },
+      "summary": {
+        "description": "add: one-line pointer summary.",
+        "type": "string"
+      },
+      "update_id": {
+        "description": "Required for open/complete/reject/defer.",
+        "type": "string"
+      },
+      "verdict": {
+        "description": "Why you completed/rejected it (e.g. 'spam').",
+        "type": "string"
+      },
+      "when": {
+        "description": "defer: absolute ISO-8601 date-time.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  }
+}

@@ -1,0 +1,174 @@
+@import './liveShapeSystem.css';
+
+/* Deliberately namespaced: V1's theme and native chrome are left alone. */
+@font-face {
+  font-family: "Hermes V2 Geist";
+  src: url("./fonts/Geist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+[data-hermes-dashboard-version="v2"].hv2-live {
+  --component-header-background: var(--v2-surface);
+  --component-header-border-image: none;
+  --component-header-clip-path: none;
+  --component-sidebar-background: var(--v2-rail);
+  --component-sidebar-clip-path: none;
+  --component-sidebar-border-image: none;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "rail top"
+    "rail notices"
+    "rail outlet";
+}
+.hv2-live .hv2-rail {
+  grid-area: rail;
+  margin: 12px 0 12px 12px;
+  box-shadow: 0 13px 30px var(--v2-shadow);
+}
+.hv2-live .hv2-topbar {
+  grid-area: top;
+  min-inline-size: 0;
+  z-index: 5;
+  margin: 12px 12px 0;
+  box-shadow: 0 8px 21px var(--v2-shadow);
+}
+.hv2-live .hv2-live-notices {
+  grid-area: notices;
+  min-inline-size: 0;
+  position: relative;
+  z-index: 2;
+}
+.hv2-live .hv2-destination-icon {
+  inline-size: 16px;
+  block-size: 16px;
+  flex-shrink: 0;
+}
+.hv2-live .hv2-shared-wrap { display: contents; }
+.hv2-live .hv2-live-outlet { grid-area: outlet; }
+.hv2-live .hv2-live-pagehead {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  padding-block: clamp(12px, 2vw, 26px);
+  border: 0;
+  background: transparent;
+}
+.hv2-live .hv2-live-pagehead > div {
+  align-items: center;
+  justify-content: space-between;
+  max-inline-size: 1470px;
+  margin-inline: auto;
+  padding-inline: var(--v2-page-margin);
+}
+.hv2-live .hv2-live-pagehead h1 {
+  color: var(--v2-text);
+  font: 660 clamp(1.55rem, 3.6vw, 3rem)/1.07 var(--v2-font);
+  letter-spacing: -.055em;
+}
+.hv2-live .hv2-live-body {
+  background: radial-gradient(ellipse 60% 38rem at 93% 0%, var(--v2-wash), transparent 72%);
+}
+.hv2-live .hv2-live-workspace {
+  max-inline-size: 1470px;
+  margin-inline: auto;
+  padding-inline: var(--v2-page-margin);
+  padding-block-start: 16px;
+}
+.hv2-live .hv2-route-intro {
+  color: var(--v2-muted);
+  font: 400 .85rem/1.5 var(--v2-font);
+  margin: 0 0 18px;
+  max-inline-size: 63ch;
+}
+.hv2-live :is([data-v2-family="builder"], [data-v2-family="settings"]) {
+  max-inline-size: 1080px;
+}
+.hv2-live [data-v2-family="reader"] {
+  padding-block-start: 0;
+}
+.hv2-live :is([data-v2-family="history"], [data-v2-family="stream"], [data-v2-family="files"]) {
+  --v2-page-margin: clamp(12px, 2.25vw, 32px);
+  padding-block-start: 10px;
+}
+.hv2-live :is([data-v2-family="history"], [data-v2-family="stream"], [data-v2-family="files"], [data-v2-family="settings"])
+  :is(pre, code, kbd) { font-family: var(--v2-mono); }
+.hv2-live .hv2-live-workspace[data-v2-family] :is(button, input, select, textarea):focus-visible {
+  outline-color: var(--v2-focus);
+}
+.hv2-live .hv2-live-notice {
+  color: var(--v2-text);
+  border: 1px solid var(--v2-line-strong);
+  border-radius: var(--v2-control-radius);
+  padding: 8px 11px;
+  margin: 0 0 12px;
+}
+.hv2-live .hv2-mobile-icon { display: none; }
+.hv2-live .hv2-workspace-popover { position: relative; }
+.hv2-live .hv2-workspace-popover summary { list-style: none; cursor: pointer; }
+.hv2-live .hv2-workspace-popover summary::-webkit-details-marker { display: none; }
+.hv2-live .hv2-workspace-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 8px);
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  width: min(19rem, calc(100dvw - 22px));
+  max-block-size: calc(100dvh - 80px);
+  overflow: auto;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: var(--v2-radius);
+  background: var(--v2-surface);
+  box-shadow: 0 18px 36px var(--v2-shadow);
+}
+@media (max-width: 760px) {
+  [data-hermes-dashboard-version="v2"].hv2-live {
+    grid-template-areas: "top" "notices" "outlet";
+  }
+  .hv2-live .hv2-topbar { margin: 6px 7px 0; column-gap: 5px; }
+  .hv2-live .hv2-top-tools { gap: 3px; }
+  .hv2-live .hv2-mobile-icon { display: block; }
+  .hv2-live .hv2-desktop-icon { display: none; }
+  .hv2-live .hv2-live-pagehead > div { align-items: start; }
+  .hv2-live .hv2-top-tools > button.hv2-secondary { font-size: .72rem; white-space: nowrap; }
+}
+
+
+
+.hv2-live .hv2-live-notices:empty { display: none; }
+/* Keep first-run and operational notices reachable without letting a stack
+ * take the entire mobile workspace. The original controls remain inside. */
+@media (max-width: 760px), (max-height: 620px) {
+  .hv2-live .hv2-live-notices {
+    max-block-size: min(23dvh, 11rem);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* Leave the rail quiet at rest, without disabling wheel or keyboard scrolling. */
+.hv2-live .hv2-rail .hv2-rail-links { scrollbar-color: transparent transparent; }
+.hv2-live .hv2-rail .hv2-rail-links:is(:hover, :focus-within) {
+  scrollbar-color: var(--v2-line-strong) transparent;
+}
+.hv2-live .hv2-rail-credits > :last-child {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: .35rem 1rem;
+  padding: .6rem .7rem;
+  color: var(--v2-muted);
+}
+.hv2-live[data-v2-collapsed="true"] .hv2-rail-credits > :last-child {
+  flex-direction: column; padding-inline: 0; text-align: center;
+}
+@media (forced-colors: active) {
+  .hv2-live .hv2-rail .hv2-rail-links { scrollbar-color: auto; }
+}
+
+.hv2-live .hv2-live-notices .hv2-native-notice-disclosure > summary {
+  min-height: 32px; padding-block: 7px;
+}
+@media (pointer: coarse) {
+  .hv2-live .hv2-live-notices .hv2-native-notice-disclosure > summary { min-height: 44px; padding-block: 13px; }
+}

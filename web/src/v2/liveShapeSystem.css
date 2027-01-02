@@ -1,0 +1,218 @@
+/* Surface recipes only: no transform/rounding applied to vectors, charts,
+   arbitrary plugin markup, embedded content or the live terminal canvas. */
+.hv2-live :is(.hv2-icon, .hv2-secondary, .hv2-rail-link, .hv2-search-button) {
+  border-radius: var(--v2-pill);
+}
+.hv2-live[data-v2-collapsed='true'] .hv2-rail { margin-inline-start: 7px; }
+.hv2-live .hv2-topbar .hv2-crumb > b { font-size: .87rem; letter-spacing: -.025em; }
+.hv2-live .hv2-dialog { box-shadow: 0 21px 76px var(--v2-shadow); }
+
+.hv2-live .hv2-rail-link[aria-current='page'] {
+  border-color: color-mix(in srgb, var(--v2-accent) 45%, var(--v2-line));
+  background: color-mix(in srgb, var(--v2-accent) 15%, var(--v2-raised));
+}
+.hv2-live :is(.hv2-rail-link, .hv2-icon, .hv2-secondary):focus-visible {
+  outline-color: var(--v2-focus);
+}
+
+/* @nous-research/ui 0.19 card/badge primitives lack a data-slot. These
+   signatures are limited to built-in routes; [data-v2-agent-panel] covers
+   Hermes-owned panels and dialog markers cover known native portal bodies. */
+.hv2-live .hv2-live-workspace[data-v2-family] {
+  --component-card-clip-path: none;
+  --component-card-border-image: none;
+  --component-card-background: var(--v2-surface);
+  --component-card-box-shadow: 0 7px 17px color-mix(in srgb, var(--v2-shadow) 40%, transparent);
+}
+[data-hermes-dashboard-version='v2'].hv2-live .hv2-live-workspace[data-v2-family]
+  :is([style*='var(--component-card-clip-path)'], [data-slot='card'], [data-v2-agent-panel], [data-v2-native-surface], [data-slot='dialog-content']) {
+  border-radius: var(--v2-radius);
+}
+[data-hermes-dashboard-version='v2'].hv2-live .hv2-live-workspace[data-v2-family]
+  :is(button, [role='button'], [data-slot='badge'], span.font-compressed.inline-flex[class~='tracking-[0.2em]']) {
+  border-radius: var(--v2-pill);
+}
+[data-hermes-dashboard-version='v2'].hv2-live .hv2-live-workspace[data-v2-family]
+  :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  border-radius: var(--v2-control-radius);
+}
+[data-hermes-dashboard-version='v2'].hv2-live .hv2-live-workspace[data-v2-family]
+  :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  border-color: var(--v2-control-edge);
+}
+
+.hv2-live .hv2-live-workspace[data-v2-family] input[type='checkbox']:not(.sr-only) {
+  appearance: none;
+  aspect-ratio: 1;
+  inline-size: 1em;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  border: 1px solid var(--v2-control-edge);
+  border-radius: 50%;
+  background: var(--v2-bg);
+  color: var(--v2-on-accent);
+}
+.hv2-live .hv2-live-workspace[data-v2-family] input[type='checkbox']:checked {
+  background: var(--v2-accent);
+  border-color: var(--v2-accent);
+}
+.hv2-live .hv2-live-workspace[data-v2-family] input[type='checkbox']:checked::before {
+  content: "";
+  inline-size: .48em;
+  block-size: .28em;
+  border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px;
+  transform: translateY(-.06em) rotate(-45deg);
+}
+.hv2-live .hv2-live-workspace[data-v2-family] input[type='checkbox']:indeterminate::before {
+  content: "";
+  inline-size: .52em;
+  block-size: 2px;
+  border: 0;
+  border-radius: var(--v2-pill);
+  background: var(--v2-control-edge);
+  transform: none;
+}
+.hv2-live .hv2-live-workspace[data-v2-family] input[type='checkbox']:disabled { opacity: .55; }
+
+
+.hv2-live .hv2-live-workspace[data-v2-family='reader'] .hv2-docs-reader iframe,
+.hv2-live .hv2-live-workspace[data-v2-family='reader'] .hv2-docs-guide {
+  border-radius: var(--v2-radius);
+}
+
+/* This matches only explicitly opted-in native portal panels, not the
+   backdrop, V1, auth dialogs, or arbitrary children of the body. */
+:is(body:has(.hv2-live) [data-v2-native-surface], body:has(.hv2-live) > #chat-side-panel) {
+  --color-ring: var(--v2-focus);
+  color: var(--v2-text);
+  background: var(--v2-surface);
+  border: 1px solid var(--v2-line-strong);
+  border-radius: var(--v2-radius);
+  font-family: var(--v2-font);
+}
+:is(body:has(.hv2-live) [data-v2-native-surface], body:has(.hv2-live) > #chat-side-panel)
+  :is(h2, h3, p, label, button, input, select, textarea) { font-family: inherit; }
+:is(body:has(.hv2-live) [data-v2-native-surface], body:has(.hv2-live) > #chat-side-panel)
+  :is(button, [role='button'], [data-slot='badge']) { border-radius: var(--v2-pill); }
+:is(body:has(.hv2-live) [data-v2-native-surface], body:has(.hv2-live) > #chat-side-panel)
+  :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  border-radius: var(--v2-control-radius);
+}
+/* The portal is physically outside the V2 root; respect both motion
+   signals there without changing the native panel's translate state. */
+@media (prefers-reduced-motion: reduce) {
+  :is(body:has(.hv2-live) [data-v2-native-surface], body:has(.hv2-live) > #chat-side-panel) {
+    animation: none;
+    transition: none;
+  }
+}
+:is(body:has(.hv2-live[data-v2-motion='reduced']) [data-v2-native-surface],
+    body:has(.hv2-live[data-v2-motion='reduced']) > #chat-side-panel) {
+  animation: none;
+  transition: none;
+}
+body:has(.hv2-live) > #chat-side-panel {
+  /* Keep the native translate/mount logic, reduce only the painted geometry. */
+  border-start-end-radius: var(--v2-control-radius);
+  border-end-end-radius: var(--v2-control-radius);
+}
+
+.hv2-live .hv2-live-notices :is([data-slot='card'], [data-v2-native-notice]) {
+  border-radius: var(--v2-radius);
+}
+.hv2-live .hv2-live-notices [data-v2-native-notice] {
+  gap: 8px;
+  margin: 6px 12px 0;
+  padding: 9px 14px;
+  border: 1px solid var(--v2-line);
+  background: var(--v2-surface);
+}
+.hv2-live .hv2-live-notices [data-v2-native-notice] button {
+  border-radius: var(--v2-pill);
+}
+@media (max-width: 600px) {
+  .hv2-live .hv2-live-notices [data-v2-notice-copy] {
+    flex: 1 0 100%;
+    order: 1;
+    overflow-wrap: anywhere;
+  }
+}
+.hv2-live .hv2-native-chat :is(button, [role='button']) {
+  border-radius: var(--v2-pill);
+}
+.hv2-live .hv2-brand > .hv2-mark > rect { rx: 17px; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .hv2-live :is(.hv2-icon, .hv2-secondary, .hv2-session-inspect-button, .hv2-native-chat-history) {
+    transition: background-color 170ms ease, border-color 170ms ease, translate 180ms var(--v2-ease);
+  }
+  .hv2-live:not([data-v2-motion='reduced'])
+    :is(.hv2-icon, .hv2-secondary, .hv2-session-inspect-button, .hv2-native-chat-history):active {
+    translate: 0 1px;
+  }
+  .hv2-live:not([data-v2-motion='reduced']) .hv2-rail-link > .hv2-destination-icon {
+    transition: translate 190ms var(--v2-ease);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .hv2-live:not([data-v2-motion='reduced']) .hv2-rail-link:hover > .hv2-destination-icon {
+    translate: 2px 0;
+  }
+}
+@media (max-width: 600px) {
+  body:has(.hv2-live) [data-v2-native-surface][data-slot='dialog-content'] {
+    max-inline-size: calc(100dvw - 20px);
+    max-block-size: 89dvh;
+    overflow: auto;
+  }
+  .hv2-live :is([data-v2-agent-item-actions] > button, .hv2-session-inspect-button) {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .hv2-live .hv2-live-workspace[data-v2-family] input[type='checkbox']:not(.sr-only) {
+    appearance: auto;
+  }
+  .hv2-live .hv2-live-workspace[data-v2-family] input[type='checkbox']:is(:checked, :indeterminate)::before { content: none; }
+}
+
+/* Native routes place period switches outside the workspace body; Chat's
+   existing sidebar also sits beside it. Shape those actual painted parts. */
+[data-hermes-dashboard-version='v2'].hv2-live .hv2-live-pagehead :is(button, [role='button']) {
+  border-radius: var(--v2-pill);
+}
+.hv2-live .hv2-native-chat,
+body:has(.hv2-live) > #chat-side-panel {
+  --component-card-clip-path: none;
+  --component-card-border-image: none;
+  --component-card-background: var(--v2-surface);
+}
+:is(.hv2-live .hv2-native-chat, body:has(.hv2-live) > #chat-side-panel)
+  [style*='var(--component-card-clip-path)'] {
+  border-radius: var(--v2-control-radius);
+}
+:is(.hv2-live .hv2-native-chat, body:has(.hv2-live) > #chat-side-panel)
+  span.font-compressed.inline-flex[class~='tracking-[0.2em]'] {
+  border-radius: var(--v2-pill);
+}
+
+/* Keep the existing announcement and action; replace low-contrast sky
+   styling only while the Dashboard V2 palette is actually displayed. */
+[data-hermes-dashboard-version='v2'].hv2-live .hv2-live-notices [data-testid='dashboard-deprecated-banner'] {
+  margin: 6px 12px 0;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: var(--v2-control-radius);
+  background: color-mix(in srgb, var(--v2-accent) 8%, var(--v2-surface));
+  color: var(--v2-muted);
+}
+.hv2-live .hv2-live-notices [data-testid='dashboard-deprecated-banner'] > button {
+  display: inline-grid;
+  place-content: center;
+  min-inline-size: 30px;
+  min-block-size: 30px;
+  border-radius: var(--v2-pill);
+}

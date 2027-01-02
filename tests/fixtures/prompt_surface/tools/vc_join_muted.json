@@ -1,0 +1,17 @@
+{
+  "description": "Set whether new joiners start muted. Acts on this chat's active Telegram voice chat (VC) through the live voice session; if you are not in the call yet, join first with live_voice action=join.",
+  "name": "vc_join_muted",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "description": "True to turn on, false to turn off.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "enabled"
+    ],
+    "type": "object"
+  }
+}

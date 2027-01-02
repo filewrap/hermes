@@ -1,0 +1,55 @@
+{
+  "description": "Use this route when the user asks for nanobots. Run a single small job or a batch of independent task strings. A batch returns ordered job IDs and results. Single-task draft_text returns a proposed replacement and never applies it. save_draft can save that proposal as a separate temporary artifact for a locally approved owner project. The helper runs in place and disappears: it remembers nothing, keeps no record, and cannot be resumed or retried. It can only read files and the web; it cannot write, run commands, send messages, or call other agents. Use it for a lookup, a short summary, or a small rewrite that stands alone. Do not use it for work that needs the full conversation, for multi-step jobs, or for anything that changes state. Default budgets: 10 steps, 100,000 tokens checked between steps, 120 seconds to request stop, and at most 5 times per turn. You may set its time, token and step budget per call (0 means no limit for that call), add rules that apply to it for this call only, and turn its web access off for the call.",
+  "name": "nanobot",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {
+      "allow_web": {
+        "description": "Set false to take web access away from the helper for this call. The helper then cannot reach the web even if the task asks it to.",
+        "type": "boolean"
+      },
+      "draft_text": {
+        "description": "Optional supplied text to revise in memory; returns a proposal only.",
+        "type": "string"
+      },
+      "instructions": {
+        "description": "Extra rules for this call, applied to the helper for this query only. Use it to forbid things the task must not use, such as web access or contact with other helpers.",
+        "type": "string"
+      },
+      "max_iterations": {
+        "description": "Step cap for this call. 0 means no step cap: it keeps going until it finishes or the parent stops it. Leave out to use the configured default.",
+        "type": "integer"
+      },
+      "max_tokens": {
+        "description": "Token budget for this call. 0 means no token cap. Leave out to use the configured default.",
+        "type": "integer"
+      },
+      "save_draft": {
+        "description": "Opt into saving the generated draft artifact if the local owner pre-approved this workspace. Never modifies project files.",
+        "type": "boolean"
+      },
+      "task": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        ],
+        "description": "One short task string, or an ordered list of independent task strings."
+      },
+      "timeout_seconds": {
+        "description": "Wall-clock limit in seconds for this call. 0 means no time limit: it runs until it finishes or the parent stops it. Leave out to use the configured default.",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "task"
+    ],
+    "type": "object"
+  }
+}

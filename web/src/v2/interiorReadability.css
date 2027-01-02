@@ -1,0 +1,173 @@
+/* Only the versioned dashboard owns these recipes. Route markup, actions and
+   plugin registration still come from the installed native controllers. */
+.hv2-live[data-hermes-dashboard-version="v2"] {
+  & .hv2-live-workspace:has(.hv2-file-grid, .hi-keys, .hi-config, [data-v2-agent-page="models"],
+      [data-v2-agent-page="skills"], .hv2-channels-desk, .hv2-webhook-desk, .ha-page) {
+    inline-size: 100%;
+  }
+  & .hv2-file-directory { container: file-list / inline-size; }
+  & .hv2-file-directory .hv2-file-row {
+    grid-template-columns: minmax(6rem, 1fr) 4.2rem minmax(10rem, max-content) 5.75rem;
+    min-width: 0;
+  }
+  & .hv2-file-row > :nth-child(3) { white-space: normal; overflow: visible; }
+  & .hv2-file-row > button { min-height: 44px; }
+  & .hv2-file-row > span:last-child button { inline-size: 44px; block-size: 44px; }
+  & .hv2-file-row > button > span { text-overflow: clip; }
+
+  & [data-v2-agent-collection="model-inventory"] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+  }
+  & [data-v2-agent-page="models"] .truncate,
+  & .hi-config .hi-category-desktop .truncate {
+    min-width: 0; white-space: normal; overflow-wrap: anywhere;
+    overflow: visible; text-overflow: clip;
+  }
+  & [data-v2-agent-panel="model-card"] :is(div, span):has(> .truncate) { flex-wrap: wrap; }
+  & .hv2-model-usage-list { margin: 0; display: grid; }
+  & .hv2-model-usage-list > div {
+    display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+    padding-block: .6rem; border-block-end: 1px solid var(--v2-line);
+  }
+  & .hv2-model-usage-list > div:first-child { padding-block-start: 0; }
+  & .hv2-model-usage-list > div:last-child { border-block-end: 0; }
+  & .hv2-model-usage-list dt { color: var(--v2-muted); font-size: .86rem; }
+  & .hv2-model-usage-list dd { margin: 0; color: var(--v2-text); font-variant-numeric: tabular-nums; }
+  & .hi-config .hi-category-select select { min-height: 44px; }
+  & .hi-config .hi-category-desktop button { white-space: normal; text-align: start; }
+
+  & .hi-keys .hi-body { container: keys-directory / inline-size; }
+  & .hi-keys :is(button, [role="button"], a[href], input) { min-block-size: 44px; }
+  & .hi-keys :is(button, [role="button"], a[href]) { min-inline-size: 44px; }
+  & .hi-keys :is(.hi-layout, .hi-body, .hi-body > *, .hi-toolbox) { min-inline-size: 0; max-inline-size: 100%; }
+  & .hi-keys :is(.hv2-env-keyrow, .hv2-env-editor, [aria-expanded]) { overflow-wrap: anywhere; }
+  & .hi-keys .hv2-env-keyrow {
+    display: grid; grid-template-columns: minmax(0,1fr) auto;
+    gap: 6px 14px; align-items: center;
+  }
+  & .hi-keys .hv2-env-keyrow > :first-child {
+    display: grid; gap: .225rem; justify-items: start;
+  }
+  & .hi-keys .hv2-env-keyrow .truncate {
+    display: block; white-space: normal; overflow: visible; text-overflow: clip;
+  }
+  & .hi-keys :is(.hv2-env-editor, #section-oauth) .flex:not(button, a, [role="button"]) { min-inline-size: 0; }
+  & .hi-keys .hv2-env-editor .flex { flex-wrap: wrap; }
+  & .hi-keys .hv2-env-editor input { max-inline-size: 100%; }
+  & .hi-keys .hv2-env-editor :is(input, .flex-1) { min-inline-size: min(100%, 8rem); }
+
+  /* Keep the compact visual switch inside the actual 48 × 44 button. */
+  & [data-v2-agent-row="skill"] [role="switch"] {
+    position: relative; display: inline-flex; inline-size: 48px; block-size: 44px;
+    align-items: center; justify-content: flex-start; background: transparent; border: 0; padding: 0;
+  }
+  & [data-v2-agent-row="skill"] [role="switch"]::before {
+    content: ""; position: absolute; inset: 11px 3px; border: 1px solid var(--v2-control-edge);
+    border-radius: var(--v2-pill); background: var(--v2-surface);
+  }
+  & [data-v2-agent-row="skill"] [role="switch"] > span {
+    z-index: 1; --tw-translate-x: 7px; border-radius: 50%; background: var(--v2-muted);
+  }
+  & [data-v2-agent-row="skill"] [role="switch"][aria-checked="true"]::before {
+    background: var(--v2-text); border-color: var(--v2-text);
+  }
+  & [data-v2-agent-row="skill"] [role="switch"][aria-checked="true"] > span {
+    --tw-translate-x: 26px; background: var(--v2-bg);
+  }
+  & [data-v2-agent-row="skill"] [data-v2-agent-edit] { min-inline-size: 44px; min-block-size: 44px; }
+
+  & .hv2-webhook-desk { grid-template-columns: minmax(0,1fr); }
+  & .hv2-webhook-summary { padding: clamp(1rem, 2.4vw, 1.5rem); }
+  & .hv2-webhook-summary p { max-inline-size: 70ch; }
+  & .hv2-channels-desk .hv2-channel-grid { grid-template-columns: minmax(0,1fr); }
+  & .hv2-channel-card { container: channel / inline-size; }
+  & .hv2-channel-card .hv2-channel-card-head { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  & .hv2-channel-card .hv2-channel-card-head > :first-child { flex: 1 1 22rem; }
+  & .hv2-channel-card .hv2-channel-actions {
+    align-self: center; justify-content: flex-start; border: 0; padding-block-start: 0; max-width: 100%;
+  }
+  & .hv2-telegram-choices {
+    grid-template-columns: minmax(0,1fr); gap: 0;
+  }
+  & .hv2-telegram-choices > div {
+    grid-template-columns: minmax(0,1fr) auto; gap: .3rem 1rem; align-items: center;
+    border-inline: 0; padding-inline: 0; padding-block: .7rem;
+  }
+  & .hv2-telegram-choices > div + div { border-top: 1px solid var(--v2-line); }
+  & .hv2-telegram-choices > div > button { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; }
+  & .hv2-telegram-choices > div > p { max-width: 65ch; }
+  & .hv2-telegram-choices .font-compressed { color: var(--v2-muted); background: transparent; border: 0; }
+}
+
+@container file-list (max-width: 38rem) {
+  .hv2-live[data-hermes-dashboard-version="v2"] .hv2-file-directory .hv2-file-head { display: none; }
+  .hv2-live[data-hermes-dashboard-version="v2"] .hv2-file-directory .hv2-file-parent { display: flex; }
+  .hv2-live[data-hermes-dashboard-version="v2"] .hv2-file-directory .hv2-file-row:not(.hv2-file-head):not(.hv2-file-parent) {
+    grid-template-columns: auto minmax(0,1fr) auto;
+    grid-template-areas: "name name actions" "size date actions";
+    gap: 0 .55rem; align-items: center; padding: .4rem .6rem .6rem;
+    & > button { grid-area: name; }
+    & > :nth-child(2) { grid-area: size; }
+    & > :nth-child(3) { grid-area: date; }
+    & > :last-child { grid-area: actions; align-self: center; }
+  }
+}
+@container keys-directory (max-width: 34rem) {
+  .hv2-live[data-hermes-dashboard-version="v2"] .hi-keys {
+    & .hv2-env-keyrow { grid-template-columns: minmax(0,1fr); }
+    & .hv2-env-keyrow > :last-child { flex-wrap: wrap; }
+    & #section-oauth .justify-between { flex-wrap: wrap; }
+    & #section-oauth .justify-between > :first-child { flex: 1 1 100%; }
+    & #section-oauth .shrink-0.flex { flex-wrap: wrap; }
+    & #section-providers [aria-expanded] { flex-wrap: wrap; white-space: normal; }
+    & #section-providers [aria-expanded] > .flex { flex-wrap: wrap; }
+  }
+}
+@container channel (max-width: 34rem) {
+  .hv2-live[data-hermes-dashboard-version="v2"] .hv2-telegram-choices > div {
+    grid-template-columns: minmax(0,1fr);
+    & > button { grid-column: 1; grid-row: auto; margin-top: .4rem; }
+  }
+}
+
+/* The installed Achievements plugin has its own V1 gradients and tier colors.
+   Tier labels, progress, filters, rescan and sharing stay native and usable. */
+.hv2-live[data-hermes-dashboard-version="v2"] .ha-page {
+  --component-card-background: var(--v2-surface);
+  --component-card-border-image: none;
+  --component-card-clip-path: none;
+  --component-card-box-shadow: none;
+  --ha-tier: var(--v2-text); color: var(--v2-text); font-family: var(--v2-font);
+  & :is(.ha-hero, .ha-card, .ha-slot, .ha-stats > *, .ha-guide > div, .ha-scan-status,
+      .ha-scan-banner, .ha-secret-empty, .ha-share-dialog) {
+    border: 1px solid var(--v2-line); border-radius: var(--v2-radius); background: var(--v2-surface);
+    color: var(--v2-text); box-shadow: none; min-inline-size: 0;
+  }
+  & .ha-hero::before, & .ha-state-secret::after { content: none; }
+  & .ha-hero { align-items: flex-start; }
+  & .ha-hero h1 { font: 650 clamp(1.55rem, 3vw, 2.4rem)/1.12 var(--v2-font); }
+  & :is(.ha-refresh, .ha-pills button, .ha-share-btn, .ha-share-trigger, .ha-share-close) {
+    inline-size: fit-content; max-inline-size: 100%; min-block-size: 44px; min-inline-size: 44px;
+    border-radius: var(--v2-pill); border: 1px solid var(--v2-line); background: var(--v2-raised);
+    color: var(--v2-text); box-shadow: none; clip-path: none;
+  }
+  & .ha-refresh { flex: none; align-self: flex-start; padding-inline: 1rem; }
+  & .ha-pills :is(.active, button:hover), & .ha-refresh:hover { background: var(--v2-text); color: var(--v2-bg); }
+  & :is(.ha-card, .ha-chip, .ha-tier-step) { --ha-tier: var(--v2-text); box-shadow: none; }
+  & :is(.ha-tier-badge, .ha-state-badge, .ha-tier-step, .ha-chip, .ha-state-badge.ha-tier-pending) {
+    background: var(--v2-raised); border: 1px solid var(--v2-line); color: var(--v2-text); border-radius: var(--v2-pill);
+  }
+  & :is(.ha-stat-hint, .ha-slot-star, .ha-icon, .ha-tier-step i) { color: var(--v2-muted); }
+  & .ha-tier-step i { border-radius: 50%; }
+  & :is(.ha-scan-pulse, .ha-scan-progress-fill, .ha-progress-fill) {
+    background: var(--v2-text); box-shadow: none; animation: none;
+  }
+  & :is(.ha-scan-progress-track, .ha-progress-track) { border-color: var(--v2-line); background: var(--v2-raised); border-radius: var(--v2-pill); }
+  & :is(.ha-scan-banner-text, .ha-scan-status) strong { text-transform: none; letter-spacing: normal; font: 600 .9rem/1.35 var(--v2-font); }
+  & .ha-state-secret { opacity: 1; }
+  & .ha-criteria { border-radius: var(--v2-control-radius); border-color: var(--v2-line); background: var(--v2-bg); }
+  & .ha-criteria summary { min-height: 44px; align-content: center; font: 550 .8rem/1.35 var(--v2-font); text-transform: none; letter-spacing: normal; }
+  & .ha-evidence-title { white-space: normal; overflow-wrap: anywhere; }
+  & .ha-card-head { overflow-wrap: anywhere; }
+  & .ha-card-title { line-height: 1.25; }
+}

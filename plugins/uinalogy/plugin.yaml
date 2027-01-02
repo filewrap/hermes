@@ -1,0 +1,8 @@
+name: uinalogy
+version: 1.0.0
+description: "Dedicated UI-analogy sub-agent: test-crawl-read-measure-verify, twelve passes, nine-layer anatomy, law catalogue, five gated outputs, design-to-code and REA-Web add-ons, signed findings with evidence ledger."
+author: "filewrap"
+provides_tools:
+  - uinalogy_run
+  - uinalogy_rea_run
+provides_hooks: []

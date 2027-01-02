@@ -1,0 +1,226 @@
+[data-hermes-dashboard-version="v2"] :is(.hv2-files-desk, .hv2-log-desk, .hv2-session-desk) {
+  min-inline-size: 0;
+}
+[data-hermes-dashboard-version="v2"] :is(.hv2-file-grid, .hv2-log-desk) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, .43fr);
+  gap: 14px;
+  align-items: start;
+}
+[data-hermes-dashboard-version="v2"] :is(.hv2-file-grid, .hv2-log-desk) > * { grid-column: 1 / -1; }
+[data-hermes-dashboard-version="v2"] :is(
+  .hv2-file-path-tools, .hv2-file-directory, .hv2-file-inspector,
+  .hv2-log-filters, .hv2-log-stream, .hv2-session-toolbar,
+  .hv2-session-stats, .hv2-session-list, .hv2-history-inspector
+) {
+  min-inline-size: 0;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  background: var(--v2-surface);
+}
+[data-hermes-dashboard-version="v2"] :is(.hv2-file-path-tools, .hv2-file-inspector, .hv2-log-filters, .hv2-session-toolbar) {
+  padding: 15px;
+}
+[data-hermes-dashboard-version="v2"] :is(.hv2-directory-title, .hv2-history-inspector > header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--v2-line);
+}
+[data-hermes-dashboard-version="v2"] :is(.hv2-directory-title h2, .hv2-log-filters h2, .hv2-history-inspector h2, .hv2-session-toolbar h2) {
+  font: 650 1rem/1.25 var(--v2-font);
+  letter-spacing: -.028em;
+  color: var(--v2-text);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+[data-hermes-dashboard-version="v2"] :is(.hv2-directory-title span, .hv2-log-count, .hv2-session-detail > header span) {
+  font: 500 .69rem/1.25 var(--v2-mono);
+  color: var(--v2-muted);
+  white-space: nowrap;
+}
+[data-hermes-dashboard-version="v2"] .hv2-file-grid {
+  grid-template-areas:
+    "tools tools"
+    "directory upload"
+    "directory preview";
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+[data-hermes-dashboard-version="v2"] .hv2-file-path-tools { grid-area: tools; }
+[data-hermes-dashboard-version="v2"] .hv2-file-directory { grid-area: directory; }
+[data-hermes-dashboard-version="v2"] .hv2-file-upload { grid-area: upload; }
+[data-hermes-dashboard-version="v2"] .hv2-file-inspector { grid-area: preview; }
+[data-hermes-dashboard-version="v2"] .hv2-file-upload {
+  border-radius: var(--v2-radius);
+  align-self: start;
+}
+[data-hermes-dashboard-version="v2"] .hv2-file-upload>span:last-child { display: none; }
+[data-hermes-dashboard-version="v2"] .hv2-file-inspector .hv2-directory-title {
+  padding: 0 0 10px;
+}
+[data-hermes-dashboard-version="v2"] .hv2-file-inspector>p {
+  color: var(--v2-muted);
+  font-size: .85rem;
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+[data-hermes-dashboard-version="v2"] .hv2-file-inspector pre,
+[data-hermes-dashboard-version="v2"] .hv2-log-entry pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--v2-text);
+  font: 400 .76rem/1.5 var(--v2-mono);
+  overflow: auto;
+  max-block-size: min(50vh, 26rem);
+  margin: 10px 0 0;
+  padding: 10px;
+  background: var(--v2-bg);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-control-radius);
+}
+[data-hermes-dashboard-version="v2"] .hv2-file-row {
+  grid-template-columns: minmax(6rem,1fr) minmax(3.2rem,.35fr) minmax(4.75rem,.5fr) minmax(5rem,auto);
+  min-inline-size: 0;
+  gap: 7px;
+}
+[data-hermes-dashboard-version="v2"] .hv2-file-row>button>span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-hermes-dashboard-version="v2"] .hv2-file-row>span:last-child button {
+  inline-size: 31px;
+  block-size: 31px;
+}
+[data-hermes-dashboard-version="v2"] .hv2-log-desk {
+  grid-template-columns: minmax(13rem,.42fr) minmax(0,1fr);
+}
+[data-hermes-dashboard-version="v2"] .hv2-log-desk .hv2-log-filters {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 17px;
+  grid-column: 1;
+}
+[data-hermes-dashboard-version="v2"] .hv2-log-filters > div { display: flex; flex-direction: column; align-items: flex-start; }
+[data-hermes-dashboard-version="v2"] .hv2-log-desk .hv2-log-stream { grid-column: 2; }
+[data-hermes-dashboard-version="v2"] .hv2-log-entry {
+  min-inline-size: 0;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--v2-line);
+}
+[data-hermes-dashboard-version="v2"] .hv2-log-entry summary {
+  display: flex;
+  gap: 7px;
+  align-items: start;
+  cursor: pointer;
+}
+[data-hermes-dashboard-version="v2"] .hv2-log-entry summary::before { content: "›"; color: var(--v2-muted); }
+[data-hermes-dashboard-version="v2"] .hv2-log-entry[open] summary::before { content: "⌄"; }
+[data-hermes-dashboard-version="v2"] .hv2-log-time {
+  color: var(--v2-muted);
+  overflow-wrap: anywhere;
+  flex: 0 1 13.5ch;
+}
+[data-hermes-dashboard-version="v2"] .hv2-log-level {
+  font-weight: 650;
+  display: inline-block;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-pill, 999px);
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+[data-hermes-dashboard-version="v2"] .hv2-log-message {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-toolbar h2 { flex-basis: 100%; }
+[data-hermes-dashboard-version="v2"] .hv2-session-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem,1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-stats > div {
+  border-inline-start: 1px solid var(--v2-line);
+  padding-inline-start: 8px;
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-workspace {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 14px;
+  align-items: start;
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-workspace:has(.hv2-history-inspector) {
+  grid-template-columns: minmax(0,1fr) minmax(17rem,.8fr);
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-list {
+  gap: 0;
+  container-type: inline-size;
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-row {
+  border-style: none none solid;
+  border-bottom-color: var(--v2-line);
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-row:last-child { border-bottom: none; }
+[data-hermes-dashboard-version="v2"] .hv2-session-row-inner { min-block-size: 54px; }
+[data-hermes-dashboard-version="v2"] .hv2-session-inspect-button {
+  inline-size: 32px;
+  block-size: 31px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  color: var(--v2-muted);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-pill);
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-inspect-button svg { inline-size: 15px; }
+[data-hermes-dashboard-version="v2"] .hv2-session-inspect-button[aria-expanded="true"] {
+  color: var(--v2-on-accent);
+  background: var(--v2-accent);
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-detail {
+  padding: 14px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-detail>header { margin-block-end: 14px; }
+[data-hermes-dashboard-version="v2"] .hv2-session-detail>header h3 {
+  font: 650 1.15rem/1.3 var(--v2-font);
+  color: var(--v2-text);
+  margin: 4px 0;
+}
+[data-hermes-dashboard-version="v2"] .hv2-session-detail > header p {
+  color: var(--v2-muted);
+  font-size: .75rem;
+  margin: 0;
+}
+@container (max-width: 29rem) {
+  [data-hermes-dashboard-version="v2"] .hv2-session-row .hv2-session-title-and-actions { flex-direction: column; }
+  [data-hermes-dashboard-version="v2"] .hv2-session-row .hv2-session-actions-desktop { display: none; }
+  [data-hermes-dashboard-version="v2"] .hv2-session-row .hv2-session-actions-mobile { display: flex; }
+}
+@media (max-width: 950px) {
+  [data-hermes-dashboard-version="v2"] .hv2-file-grid {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "tools" "upload" "directory" "preview";
+    grid-template-rows: auto;
+  }
+  [data-hermes-dashboard-version="v2"] .hv2-session-workspace:has(.hv2-history-inspector) {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (max-width: 760px) {
+  [data-hermes-dashboard-version="v2"] .hv2-log-desk { grid-template-columns: minmax(0,1fr); }
+  [data-hermes-dashboard-version="v2"] .hv2-log-desk .hv2-log-stream { grid-column: 1; }
+  [data-hermes-dashboard-version="v2"] .hv2-log-entry summary { flex-wrap: wrap; }
+  [data-hermes-dashboard-version="v2"] .hv2-log-message { flex: 1 0 90%; }
+  [data-hermes-dashboard-version="v2"] .hv2-file-row:not(.hv2-file-head):not(.hv2-file-parent) {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,auto);
+  }
+  [data-hermes-dashboard-version="v2"] .hv2-file-row:not(.hv2-file-head):not(.hv2-file-parent) > button {
+    grid-column: 1 / -1;
+  }
+  [data-hermes-dashboard-version="v2"] .hv2-file-head { display: none; }
+}

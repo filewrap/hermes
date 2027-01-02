@@ -1,0 +1,9 @@
+{
+  "title": "smart-home",
+  "pages": [
+    "smart-home-blucli",
+    "smart-home-camsnap",
+    "smart-home-openhue",
+    "smart-home-sonoscli"
+  ]
+}

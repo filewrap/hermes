@@ -1,0 +1,12 @@
+name: hermes_vault
+version: 2.0.0
+description: "Real Vault: owner fills secrets in the Telegram Mini App, agent uses them anywhere through store-mediated HTTPS or config-defined programs, value never reaches the agent and the agent cannot take a key itself. Design: VAULT-BIBLE.md, usage: HOW-TO-USE.md."
+author: "filewrap"
+provides_tools:
+  - vault_status
+  - vault_list
+  - vault_https
+  - vault_exec
+  - vault_programs
+  - vault_receipt
+provides_hooks: []

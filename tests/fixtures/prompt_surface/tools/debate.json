@@ -1,0 +1,21 @@
+{
+  "description": "Run a Two-Brain Debate between the pinned For and Against models. The pinned models (chosen by the user in Settings → Debate (Beta), provider first then model) argue the topic over alternating rounds and a judge gives the verdict. Use it when the user asks for a debate, two models arguing, or a for/against examination of a decision. The fighters see only the topic and previous rounds — no memory, tools, or web search. On Telegram a live card in this chat is edited after every speech. If the fighting models are not set, the tool says so: tell the user to open Settings → Debate (Beta) and use Modify For / Modify Against. Returns the verdict, the saved transcript path, and the transcript.",
+  "name": "debate",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {
+      "rounds": {
+        "description": "Exchanges to run (For then Against each). Omit for the configured default.",
+        "type": "integer"
+      },
+      "topic": {
+        "description": "The exact topic or decision to debate, in one clear sentence.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "topic"
+    ],
+    "type": "object"
+  }
+}

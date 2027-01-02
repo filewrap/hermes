@@ -1,0 +1,229 @@
+[data-hermes-dashboard-version='v2'] {
+  .hv2-rich-message {
+    min-width: 0;
+    max-width: 100%;
+    font-family: var(--v2-font, system-ui);
+    color: var(--v2-text);
+    user-select: text;
+  }
+  .hv2-prose {
+    font-size: clamp(0.91rem, 0.88rem + 0.12vw, 1rem);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    min-width: 0;
+    letter-spacing: 0;
+  }
+  .hv2-prose > :first-child,
+  .hv2-prose .hv2-details > div > :first-child {
+    margin-top: 0;
+  }
+  .hv2-prose > :last-child {
+    margin-bottom: 0;
+  }
+  .hv2-prose :is(h1, h2, h3, h4, h5, h6) {
+    font-weight: 625;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    margin: 1.15em 0 0.38em;
+  }
+  .hv2-prose h1 {
+    font-size: 1.75em;
+  }
+  .hv2-prose h2 {
+    font-size: 1.5em;
+  }
+  .hv2-prose h3 {
+    font-size: 1.23em;
+  }
+  .hv2-prose h4 {
+    font-size: 1.1em;
+  }
+  .hv2-prose h5 {
+    font-size: 1em;
+  }
+  .hv2-prose h6 {
+    font-size: 0.94em;
+  }
+  .hv2-prose p {
+    margin: 0.48em 0;
+  }
+  .hv2-prose :is(ol, ul) {
+    padding-inline-start: 1.4em;
+    margin: 0.65em 0;
+  }
+  .hv2-prose ol {
+    list-style: decimal;
+  }
+  .hv2-prose ul {
+    list-style: disc;
+  }
+  .hv2-prose li > p {
+    display: inline;
+  }
+  .hv2-prose strong,
+  .hv2-prose th {
+    font-weight: 650;
+  }
+  .hv2-prose a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    color: inherit;
+  }
+  .hv2-prose blockquote {
+    border-inline-start: 2px solid var(--v2-muted);
+    margin: 0.8em 0;
+    padding: 0.1em 1em;
+    color: var(--v2-muted);
+  }
+  .hv2-prose .hv2-prose-tag,
+  .hv2-prose :not(pre) > code {
+    background: var(--v2-raised);
+    border: 1px solid var(--v2-line);
+    border-radius: var(--v2-control-radius, 15px);
+    padding: 0.1em 0.34em;
+    font-size: 0.88em;
+  }
+  .hv2-prose .hv2-prose-tag {
+    border-radius: 99px;
+    padding: 0.04em 0.55em;
+    font-family: var(--v2-font);
+    color: var(--v2-text);
+    white-space: normal;
+  }
+  .hv2-prose code,
+  .hv2-prose .hv2-code-bar > span {
+    font-family: var(--v2-mono, monospace);
+  }
+  .hv2-prose .hv2-code,
+  .hv2-prose .hv2-table-scroll {
+    overflow: hidden;
+    border-radius: var(--v2-radius, 24px);
+    border: 1px solid var(--v2-line);
+    background: var(--v2-surface);
+    margin: 0.85em 0;
+  }
+  .hv2-prose .hv2-code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    background: var(--v2-raised);
+    padding: 0.35em 0.7em;
+    color: var(--v2-muted);
+    font-size: 0.8em;
+  }
+  .hv2-code pre {
+    padding: 0.68em 0.9em;
+    margin: 0;
+    overflow: auto;
+    max-width: 100%;
+    white-space: pre;
+    tab-size: 4;
+    font-size: 0.88em;
+  }
+  .hv2-prose .hv2-table-scroll {
+    overflow-x: auto;
+  }
+  .hv2-table-scroll table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: max-content;
+    text-align: start;
+    font-size: 0.89em;
+  }
+  .hv2-table-scroll :is(th, td) {
+    padding: 0.38em 0.7em;
+    border-bottom: 1px solid var(--v2-line);
+    max-width: 20em;
+    white-space: normal;
+    text-align: start;
+  }
+  .hv2-table-scroll th {
+    background: var(--v2-raised);
+  }
+  .hv2-table-scroll tr:last-child td {
+    border: 0;
+  }
+  .hv2-prose .hv2-details {
+    margin: 0.9em 0;
+    padding: 0;
+    border-block: 1px solid var(--v2-line);
+  }
+  .hv2-details summary {
+    cursor: pointer;
+    padding: 0.58em 0.12em;
+    font-weight: 580;
+  }
+  .hv2-details > div {
+    padding: 0.15em 0.65em 0.65em;
+  }
+  .hv2-rich-message .hv2-copy-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    flex-wrap: wrap;
+    font: 500 0.72rem/1.4 var(--v2-font, system-ui);
+    color: var(--v2-muted);
+  }
+  .hv2-rich-message > .hv2-copy-action {
+    margin-top: 0.4rem;
+  }
+  .hv2-copy-action button {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.32rem 0.07rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  .hv2-copy-action button:hover,
+  .hv2-prose a:hover {
+    color: var(--v2-text);
+  }
+  .hv2-rich-message :focus-visible {
+    outline: 2px solid var(--v2-text);
+    outline-offset: 2px;
+  }
+  .hv2-prose hr {
+    margin: 1em 0;
+    border: 0;
+    border-top: 1px solid var(--v2-line);
+  }
+  .hv2-prose .hv2-unloaded,
+  .hv2-source-note,
+  .hv2-blocked-link {
+    color: var(--v2-muted);
+    font-size: 0.88em;
+  }
+  .hv2-source-note {
+    margin-inline-start: 0.6em;
+  }
+  .hv2-task-mark {
+    display: inline-grid;
+    place-content: center;
+    vertical-align: .02em;
+    inline-size: .92em;
+    block-size: .92em;
+    margin-inline-end: .35em;
+    border: 1px solid var(--v2-line-strong);
+    border-radius: 50%;
+    color: var(--v2-muted);
+  }
+  .hv2-task-mark[data-checked='true'] {
+    color: var(--v2-on-accent);
+    background: var(--v2-accent);
+    border-color: var(--v2-accent);
+  }
+  .hv2-task-mark svg { inline-size: .7em; block-size: .7em; }
+  .hv2-prose .hv2-plain-message,
+  .hv2-prose .hv2-literal {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+  }
+}

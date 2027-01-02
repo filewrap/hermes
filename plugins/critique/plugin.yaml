@@ -1,0 +1,7 @@
+name: critique
+version: 1.0.0
+description: "Configurable 4-level critique audit: read-only specialist critics, mandatory findings ledger, severity verdict. All four levels execute with parallel crews, Lead synthesis, and a Level 4 dispute wave."
+author: "filewrap"
+provides_tools:
+  - critique_run
+provides_hooks: []

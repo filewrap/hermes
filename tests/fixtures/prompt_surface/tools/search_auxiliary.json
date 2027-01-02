@@ -1,0 +1,21 @@
+{
+  "description": "Run a search sub-request on the auxiliary model. It uses the shared custom search prompt (multi-round discipline, open sources, cross-check, cited answers). Use for query planning, gap/contradiction checks, or cited synthesis over evidence you already retrieved. The auxiliary request has no tools and sees only the question and evidence you pass; it names gaps needing another real search round instead of inventing sources.",
+  "name": "search_auxiliary",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {
+      "evidence": {
+        "description": "Already-retrieved source text/links to work from, if any.",
+        "type": "string"
+      },
+      "question": {
+        "description": "The search sub-question to plan, check, or answer.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "question"
+    ],
+    "type": "object"
+  }
+}
